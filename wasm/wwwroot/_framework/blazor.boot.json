@@ -1,0 +1,45 @@
+{
+  "mainAssemblyName": "CliffhorseWasm",
+  "resources": {
+    "hash": "sha256-9xlcYhVgxToKJ7YQqnPe3hxJX5Kd45i2G7ZrzAU0oG4=",
+    "fingerprinting": {
+      "CliffhorseWasm.pw5tvesomw.wasm": "CliffhorseWasm.wasm",
+      "System.Console.ubb3o2r8eb.wasm": "System.Console.wasm",
+      "System.Private.CoreLib.tuxwjunndt.wasm": "System.Private.CoreLib.wasm",
+      "System.Runtime.InteropServices.JavaScript.zrwvx857z7.wasm": "System.Runtime.InteropServices.JavaScript.wasm",
+      "dotnet.js": "dotnet.js",
+      "dotnet.native.1t8lwibe0f.js": "dotnet.native.js",
+      "dotnet.native.ngy2llg0wq.wasm": "dotnet.native.wasm",
+      "dotnet.runtime.33y5wagaqd.js": "dotnet.runtime.js",
+      "icudt_CJK.tjcz0u77k5.dat": "icudt_CJK.dat",
+      "icudt_EFIGS.tptq2av103.dat": "icudt_EFIGS.dat",
+      "icudt_no_CJK.lfu7j35m59.dat": "icudt_no_CJK.dat"
+    },
+    "jsModuleNative": {
+      "dotnet.native.1t8lwibe0f.js": "sha256-1feL7t30WjATvx7ccZ3reeAWcqfCss+zjzIz7J+TVuI="
+    },
+    "jsModuleRuntime": {
+      "dotnet.runtime.33y5wagaqd.js": "sha256-MbxvjQiLd0brZSb4DHed2hQtAF5pbvZt/KJigzjZ70w="
+    },
+    "wasmNative": {
+      "dotnet.native.ngy2llg0wq.wasm": "sha256-98MkTi1v3jkQVitwgaAKa17PiWVOcvvHSeqk9GicAag="
+    },
+    "icu": {
+      "icudt_CJK.tjcz0u77k5.dat": "sha256-SZLtQnRc0JkwqHab0VUVP7T3uBPSeYzxzDnpxPpUnHk=",
+      "icudt_EFIGS.tptq2av103.dat": "sha256-8fItetYY8kQ0ww6oxwTLiT3oXlBwHKumbeP2pRF4yTc=",
+      "icudt_no_CJK.lfu7j35m59.dat": "sha256-L7sV7NEYP37/Qr2FPCePo5cJqRgTXRwGHuwF5Q+0Nfs="
+    },
+    "coreAssembly": {
+      "System.Private.CoreLib.tuxwjunndt.wasm": "sha256-mzH/scgXS0HLCTY9zeVzHsvcoJNsz0WJd5NCYbOEydI=",
+      "System.Runtime.InteropServices.JavaScript.zrwvx857z7.wasm": "sha256-r6i3TIDnwcYAvon9anEC9gs6S1LYC8kaS41aPOU+OU4="
+    },
+    "assembly": {
+      "CliffhorseWasm.pw5tvesomw.wasm": "sha256-Kfq1xBEnxHs1ZT99L9pR1z+bZ6i741lIKLRV52AXooM=",
+      "System.Console.ubb3o2r8eb.wasm": "sha256-GmxBK9oVsUhHyTVlr6Qgs9pMMKDw0ZZF8QyZ3aIf9/g="
+    }
+  },
+  "cacheBootResources": true,
+  "debugLevel": 0,
+  "linkerEnabled": true,
+  "globalizationMode": "sharded"
+}
