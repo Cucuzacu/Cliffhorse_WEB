@@ -11,6 +11,7 @@ Console.WriteLine("Cliffhorse wasm loaded. Yay.");
 public static partial class CliffhorseBridge
 {
     private static Transform _horseTransform;
+    private static CharacterController _horseCc;
     private static Transform _cameraTransform;
     private static Transform _sphereTransform;
     private static Rigidbody _sphereRb;
@@ -21,6 +22,7 @@ public static partial class CliffhorseBridge
     private static readonly float[] _state = new float[22];
     private static readonly byte[] _stateBytes = new byte[22 * 4];
     private static Vector3 _sphereStartPos = new Vector3(1149.96f, 120.54993f, 1307.8357f);
+    private static Vector3 _prevHorsePos;
 
     [JSExport]
     [DynamicDependency(DynamicallyAccessedMemberTypes.All, typeof(HorseMove))]
@@ -53,10 +55,12 @@ public static partial class CliffhorseBridge
 
         var horseRoot = new GameObject("Horse");
         horseRoot.transform.position = new Vector3(1149.96f, 118.34f, 1303.1122f);
+        _prevHorsePos = horseRoot.transform.position;
         var cc = horseRoot.AddComponent<CharacterController>();
         cc.height = 2f;
         cc.radius = 1f;
         cc.center = new Vector3(0f, 0f, 0.04f);
+        _horseCc = cc;
         var horseMove = horseRoot.AddComponent<HorseMove>();
         _behaviours.Add(horseMove);
         _horseTransform = horseRoot.transform;
@@ -100,6 +104,7 @@ public static partial class CliffhorseBridge
     {
         if (_horseTransform == null) return;
         _horseTransform.position = new Vector3(1149.96f, 118.34f, 1303.1122f);
+        _prevHorsePos = _horseTransform.position;
         _sphereTransform.position = _sphereStartPos;
         _sphereTransform.rotation = Quaternion.identity;
         _sphereRb.velocity = Vector3.zero;
@@ -119,7 +124,10 @@ public static partial class CliffhorseBridge
             mb.InvokeLifecycle("Update");
         }
 
-        StepSpherePhysics(dt);
+        Vector3 horseVel = (_horseTransform.position - _prevHorsePos) / dt;
+        _prevHorsePos = _horseTransform.position;
+
+        StepSpherePhysics(dt, horseVel);
 
         Vector3 hp = _horseTransform.position;
         Quaternion hr = _horseTransform.rotation;
@@ -140,18 +148,59 @@ public static partial class CliffhorseBridge
         return _stateBytes;
     }
 
-    private static void StepSpherePhysics(float dt)
+    private static void StepSpherePhysics(float dt, Vector3 horseVel)
     {
         if (_sphereRb == null || _sphereRb.isKinematic || _terrainData == null) return;
 
         Vector3 vel = _sphereRb.velocity;
-        vel.y -= 9.81f * dt;
+        if (_sphereRb.useGravity)
+        {
+            vel.y -= 9.81f * dt;
+        }
 
         Vector3 pos = _sphereTransform.position + vel * dt;
         float r = _sphereCol.WorldRadius;
 
         pos.x = Mathf.Clamp(pos.x, r, _terrainData.size.x - r);
         pos.z = Mathf.Clamp(pos.z, r, _terrainData.size.z - r);
+
+        if (_horseTransform != null && _horseCc != null)
+        {
+            Vector3 hCenter = _horseTransform.TransformPoint(_horseCc.center);
+            float halfSpan = MathF.Max(0f, _horseCc.height * 0.5f - _horseCc.radius);
+            Vector3 segA = hCenter + Vector3.down * halfSpan;
+            Vector3 segB = hCenter + Vector3.up * halfSpan;
+
+            Vector3 closest = ClosestPointOnSegment(pos, segA, segB);
+            Vector3 delta = pos - closest;
+            float dist = delta.magnitude;
+            float minDist = _horseCc.radius + r;
+
+            if (dist < minDist)
+            {
+                Vector3 normal;
+                if (dist > 1e-5f)
+                {
+                    normal = delta / dist;
+                }
+                else
+                {
+                    Vector3 horizAway = new Vector3(pos.x - hCenter.x, 0f, pos.z - hCenter.z);
+                    normal = horizAway.sqrMagnitude > 1e-6f ? horizAway.normalized : Vector3.up;
+                }
+
+                pos = closest + normal * (minDist + 0.001f);
+
+                Vector3 relVel = vel - horseVel;
+                float vn = Vector3.Dot(relVel, normal);
+                if (vn < 0f)
+                {
+                    float bounce = 0.65f;
+                    relVel -= normal * ((1f + bounce) * vn);
+                    vel = relVel + horseVel;
+                }
+            }
+        }
 
         float nx = pos.x / _terrainData.size.x;
         float nz = pos.z / _terrainData.size.z;
@@ -181,5 +230,14 @@ public static partial class CliffhorseBridge
 
         _sphereTransform.position = pos;
         _sphereRb.velocity = vel;
+    }
+
+    private static Vector3 ClosestPointOnSegment(Vector3 point, Vector3 a, Vector3 b)
+    {
+        Vector3 ab = b - a;
+        float lenSq = ab.sqrMagnitude;
+        if (lenSq < 1e-8f) return a;
+        float t = Mathf.Clamp(Vector3.Dot(point - a, ab) / lenSq, 0f, 1f);
+        return a + ab * t;
     }
 }
