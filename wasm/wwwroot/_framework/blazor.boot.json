@@ -1,9 +1,9 @@
 {
   "mainAssemblyName": "CliffhorseWasm",
   "resources": {
-    "hash": "sha256-9xlcYhVgxToKJ7YQqnPe3hxJX5Kd45i2G7ZrzAU0oG4=",
+    "hash": "sha256-335yIuj7lFrP8ux7wBTg9eOK3UDnb55tht0FVTG1sm4=",
     "fingerprinting": {
-      "CliffhorseWasm.pw5tvesomw.wasm": "CliffhorseWasm.wasm",
+      "CliffhorseWasm.qvsdjdyko1.wasm": "CliffhorseWasm.wasm",
       "System.Console.ubb3o2r8eb.wasm": "System.Console.wasm",
       "System.Private.CoreLib.tuxwjunndt.wasm": "System.Private.CoreLib.wasm",
       "System.Runtime.InteropServices.JavaScript.zrwvx857z7.wasm": "System.Runtime.InteropServices.JavaScript.wasm",
@@ -34,7 +34,7 @@
       "System.Runtime.InteropServices.JavaScript.zrwvx857z7.wasm": "sha256-r6i3TIDnwcYAvon9anEC9gs6S1LYC8kaS41aPOU+OU4="
     },
     "assembly": {
-      "CliffhorseWasm.pw5tvesomw.wasm": "sha256-Kfq1xBEnxHs1ZT99L9pR1z+bZ6i741lIKLRV52AXooM=",
+      "CliffhorseWasm.qvsdjdyko1.wasm": "sha256-djqEBjVaBTNE8tIcCF9xYxotlLITst8Id9u5Q92Sr1E=",
       "System.Console.ubb3o2r8eb.wasm": "sha256-GmxBK9oVsUhHyTVlr6Qgs9pMMKDw0ZZF8QyZ3aIf9/g="
     }
   },
