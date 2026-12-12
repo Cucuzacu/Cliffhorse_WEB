@@ -11,6 +11,7 @@ namespace UnityEngine
         D = 100,
         S = 115,
         W = 119,
+        Space = 32,
     }
 
     public struct Vector3
