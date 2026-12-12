@@ -3,6 +3,8 @@ import { dotnet } from "./wasm/wwwroot/_framework/dotnet.js";
 
 const positionEl = document.getElementById("position");
 const resetBtn = document.getElementById("resetBtn");
+const mobileToggle = document.getElementById("mobileControlsToggle");
+const mobileControlsEl = document.getElementById("mobileControls");
 
 // unity is left handed, three.js is right handed so we use x-axis reflection
 // pos(x,y,z) -> (-x, y, z)
@@ -143,13 +145,68 @@ async function main() {
   const horseObj = buildHorse(horseData, horseTex, scene.horseVisualOffset);
   threeScene.add(horseObj.root);
 
-  let keyMask = 0;
+  let kbMask = 0;
+  let touchMask = 0;
   const keyMap = { KeyW: 1, KeyS: 2, KeyA: 4, KeyD: 8, Space: 16 };
+  const wasdMask = keyMap.KeyW | keyMap.KeyS | keyMap.KeyA | keyMap.KeyD;
+
+  function syncMobileControls() {
+    const enabled = Boolean(mobileToggle && mobileToggle.checked);
+    if (mobileControlsEl) {
+      mobileControlsEl.hidden = !enabled;
+    }
+    if (!enabled) {
+      touchMask = 0;
+    }
+  }
+
+  if (mobileToggle) {
+    mobileToggle.addEventListener("change", syncMobileControls);
+    syncMobileControls();
+  }
+
+  if (mobileControlsEl) {
+    const activePointers = new Map();
+    const releasePointer = (pointerId) => {
+      if (!activePointers.has(pointerId)) return;
+      activePointers.delete(pointerId);
+      let nextTouchMask = 0;
+      for (const bit of activePointers.values()) {
+        nextTouchMask |= bit;
+      }
+      touchMask = nextTouchMask;
+    };
+
+    mobileControlsEl.querySelectorAll("[data-key]").forEach((btn) => {
+      const bit = keyMap[btn.dataset.key];
+      if (!bit) return;
+
+      btn.addEventListener("pointerdown", (e) => {
+        if (!mobileToggle || !mobileToggle.checked) return;
+        e.preventDefault();
+        if (btn.setPointerCapture) {
+          try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+        activePointers.set(e.pointerId, bit);
+        touchMask |= bit;
+      });
+
+      btn.addEventListener("pointerup", (e) => releasePointer(e.pointerId));
+      btn.addEventListener("pointercancel", (e) => releasePointer(e.pointerId));
+      btn.addEventListener("lostpointercapture", (e) => releasePointer(e.pointerId));
+      btn.addEventListener("contextmenu", (e) => e.preventDefault());
+    });
+  }
+
   window.addEventListener("keydown", (e) => {
-    if (keyMap[e.code]) keyMask |= keyMap[e.code];
+    if (keyMap[e.code]) kbMask |= keyMap[e.code];
   });
   window.addEventListener("keyup", (e) => {
-    if (keyMap[e.code]) keyMask &= ~keyMap[e.code];
+    if (keyMap[e.code]) kbMask &= ~keyMap[e.code];
+  });
+  window.addEventListener("blur", () => {
+    kbMask = 0;
+    touchMask = 0;
   });
   window.addEventListener("resize", () => {
     camera.aspect = window.innerWidth / window.innerHeight;
@@ -166,6 +223,9 @@ async function main() {
   function frame(now) {
     const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
     lastTime = now;
+
+    const effectiveTouchMask = mobileToggle && mobileToggle.checked ? (touchMask & wasdMask) : 0;
+    const keyMask = kbMask | effectiveTouchMask;
 
     const stateBytes = bridge.Tick(dt, keyMask);
     const state = new Float32Array(
