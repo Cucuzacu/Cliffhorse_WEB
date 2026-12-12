@@ -26,6 +26,22 @@
     </div>
     <div id="position">Pos: —</div>
     <button id="resetBtn">Reset Horse &amp; Ball</button>
+    <div>
+      <label for="mobileControlsToggle">
+        <input type="checkbox" id="mobileControlsToggle" />
+        Mobile controls
+      </label>
+    </div>
+  </div>
+  <div id="mobileControls" hidden style="position:fixed;inset:0;pointer-events:none;z-index:10;user-select:none;-webkit-user-select:none;touch-action:none;">
+    <div style="position:fixed;bottom:20px;left:20px;pointer-events:auto;display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,52px);gap:8px;">
+      <div></div>
+      <button type="button" data-key="KeyW" style="width:52px;height:52px;font-size:16px;font-weight:700;cursor:pointer;">W</button>
+      <div></div>
+      <button type="button" data-key="KeyA" style="width:52px;height:52px;font-size:16px;font-weight:700;cursor:pointer;">A</button>
+      <button type="button" data-key="KeyS" style="width:52px;height:52px;font-size:16px;font-weight:700;cursor:pointer;">S</button>
+      <button type="button" data-key="KeyD" style="width:52px;height:52px;font-size:16px;font-weight:700;cursor:pointer;">D</button>
+    </div>
   </div>
   <script type="importmap">
     {
