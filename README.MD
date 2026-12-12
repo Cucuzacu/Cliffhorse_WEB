@@ -1,6 +1,6 @@
 # Cliffhorse Web
 
-**A browser port of Notch's Cliffhorse, using wasm and my custom unity compatibility layer.**
+A browser port of Notch's Cliffhorse, using wasm and my custom unity compatibility layer.
 
 ![screenshot](screenshot.png)
 
