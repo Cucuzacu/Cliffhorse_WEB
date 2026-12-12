@@ -47,7 +47,7 @@ async function main() {
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
   document.body.appendChild(renderer.domElement);
 
   const bg = scene.camera.bgColor;
@@ -81,15 +81,16 @@ async function main() {
   const lightDir = new THREE.Vector3(0, 0, -1).applyQuaternion(lRot).normalize();
   dirLight.position.copy(lightDir).multiplyScalar(250);
   dirLight.castShadow = true;
-  dirLight.shadow.mapSize.set(2048, 2048);
-  dirLight.shadow.camera.near = 10;
-  dirLight.shadow.camera.far = 600;
-  const sBounds = 55;
+  dirLight.shadow.mapSize.set(4096, 4096);
+  dirLight.shadow.camera.near = 50;
+  dirLight.shadow.camera.far = 450;
+  const sBounds = 25;
   dirLight.shadow.camera.left = -sBounds;
   dirLight.shadow.camera.right = sBounds;
   dirLight.shadow.camera.top = sBounds;
   dirLight.shadow.camera.bottom = -sBounds;
-  dirLight.shadow.bias = -0.0003;
+  dirLight.shadow.bias = -0.00015;
+  dirLight.shadow.normalBias = 0.04;
   threeScene.add(dirLight);
   threeScene.add(dirLight.target);
 
