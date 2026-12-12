@@ -1,0 +1,1 @@
+dotnet publish src/CliffhorseWasm/CliffhorseWasm.csproj -c Release -o web/wasm
