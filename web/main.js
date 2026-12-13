@@ -147,7 +147,7 @@ async function main() {
 
   let kbMask = 0;
   let touchMask = 0;
-  const keyMap = { KeyW: 1, KeyS: 2, KeyA: 4, KeyD: 8, Space: 16 };
+  const keyMap = { KeyW: 1, KeyS: 2, KeyA: 4, KeyD: 8 };
   const wasdMask = keyMap.KeyW | keyMap.KeyS | keyMap.KeyA | keyMap.KeyD;
 
   function syncMobileControls() {
@@ -198,6 +198,7 @@ async function main() {
     });
   }
 
+  window.addEventListener("contextmenu", (e) => e.preventDefault());
   window.addEventListener("keydown", (e) => {
     if (keyMap[e.code]) kbMask |= keyMap[e.code];
   });
@@ -415,6 +416,10 @@ function buildGrassSystem(threeScene, heightsBytes, grassGrid, info, grassTex) {
         }
         `
       );
+    shader.fragmentShader = shader.fragmentShader.replace(
+      "#include <normal_fragment_begin>",
+      "vec3 normal = normalize( vNormal );"
+    );
   };
 
   const maxTufts = 32000;

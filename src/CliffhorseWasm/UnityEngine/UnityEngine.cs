@@ -11,7 +11,6 @@ namespace UnityEngine
         D = 100,
         S = 115,
         W = 119,
-        Space = 32,
     }
 
     public struct Vector3
@@ -213,7 +212,6 @@ namespace UnityEngine
             if ((mask & 2) != 0) _pressedKeys.Add((int)KeyCode.S);
             if ((mask & 4) != 0) _pressedKeys.Add((int)KeyCode.A);
             if ((mask & 8) != 0) _pressedKeys.Add((int)KeyCode.D);
-            if ((mask & 16) != 0) _pressedKeys.Add((int)KeyCode.Space);
         }
 
         public static bool GetKey(KeyCode key) => _pressedKeys.Contains((int)key);
@@ -524,26 +522,31 @@ namespace UnityEngine
             Vector3 effectiveMotion = grounded ? horiz : new Vector3(horiz.x, motion.y, horiz.z);
             Vector3 dir = effectiveMotion.sqrMagnitude > 1e-8f ? effectiveMotion.normalized : Vector3.zero;
 
+            Vector3 worldCenterOffset = transform.rotation * center;
             foreach (var sphere in SphereColliders)
             {
                 if (sphere.gameObject == gameObject) continue;
                 Vector3 sPos = sphere.transform.position;
                 float combinedR = radius + sphere.WorldRadius;
-                Vector3 diff = pos - sPos;
+                Vector3 ccCenter = pos + worldCenterOffset;
+                Vector3 diff = ccCenter - sPos;
                 float dist = diff.magnitude;
                 if (dist < combinedR && dist > 1e-5f)
                 {
                     Vector3 pushDir = diff / dist;
-                    pos = sPos + pushDir * combinedR;
+                    pos = sPos + pushDir * combinedR - worldCenterOffset;
 
-                    var hit = new ControllerColliderHit
+                    if (dir.sqrMagnitude > 1e-6f && Vector3.Dot(dir, -pushDir) > 0f)
                     {
-                        collider = sphere,
-                        moveDirection = dir
-                    };
-                    foreach (var mb in gameObject.GetMonoBehaviours())
-                    {
-                        mb.InvokeLifecycle("OnControllerColliderHit", hit);
+                        var hit = new ControllerColliderHit
+                        {
+                            collider = sphere,
+                            moveDirection = dir
+                        };
+                        foreach (var mb in gameObject.GetMonoBehaviours())
+                        {
+                            mb.InvokeLifecycle("OnControllerColliderHit", hit);
+                        }
                     }
                 }
             }

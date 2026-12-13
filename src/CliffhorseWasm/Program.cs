@@ -1,15 +1,19 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices.JavaScript;
 using System.Runtime.Versioning;
 using UnityEngine;
 
-Console.WriteLine("Cliffhorse wasm loaded. Yay.");
-
 [SupportedOSPlatform("browser")]
 public static partial class CliffhorseBridge
 {
+    [ModuleInitializer]
+    internal static void OnModuleLoad()
+    {
+        Console.WriteLine("Cliffhorse wasm loaded. Yay.");
+    }
     private static Transform _horseTransform;
     private static CharacterController _horseCc;
     private static Transform _cameraTransform;
@@ -240,4 +244,9 @@ public static partial class CliffhorseBridge
         float t = Mathf.Clamp(Vector3.Dot(point - a, ab) / lenSq, 0f, 1f);
         return a + ab * t;
     }
+}
+
+public static class Program
+{
+    public static void Main() { }
 }

@@ -4,7 +4,7 @@ A browser port of Notch's Cliffhorse, using wasm and my custom unity compatibili
 
 ![screenshot](screenshot.png)
 
-The game's unmodified decompiled C# source(3 kb lol) runs through .NET wasm, with a custom implementation of unity engine APIs and a three.js rendering backend.
+The game's unmodified decompiled C# source(4 kb lol) runs through .NET wasm, with a custom implementation of unity engine APIs and a three.js rendering backend.
 
 And yeah, it doesn't require a 10+ year version of unity, the part of the engine used by Cliffhorse was reimplemented by me!
 
